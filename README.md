@@ -43,11 +43,21 @@
 # 基本用法（默认模型，medium 推理力度，测试 1 次）
 python codex_candy_eval.py
 
-# 指定模型和推理力度，测试 5 次
+# gpt-5.5 + low 推理力度，测试 3 次
+python codex_candy_eval.py -m gpt-5.5 -r low -n 3
+
+# gpt-5.5 + medium 推理力度，测试 5 次
+python codex_candy_eval.py -m gpt-5.5 -r medium -n 5
+
+# gpt-5.5 + high 推理力度，测试 5 次
 python codex_candy_eval.py -m gpt-5.5 -r high -n 5
 
-# 使用最高推理力度，测试 10 次
-python codex_candy_eval.py -m o3 -r xhigh -n 10
+# gpt-5.5 + xhigh（最高）推理力度，测试 10 次
+python codex_candy_eval.py -m gpt-5.5 -r xhigh -n 10
+
+# 其他模型示例
+python codex_candy_eval.py -m o3 -r high -n 5
+python codex_candy_eval.py -m o4-mini -r medium -n 3
 ```
 
 ### TPS 吞吐量测试
@@ -56,8 +66,14 @@ python codex_candy_eval.py -m o3 -r xhigh -n 10
 # 基本用法
 python codex_tps_eval.py
 
-# 指定模型和推理力度
+# gpt-5.5 各推理力度
+python codex_tps_eval.py -m gpt-5.5 -r low
+python codex_tps_eval.py -m gpt-5.5 -r medium
 python codex_tps_eval.py -m gpt-5.5 -r high
+python codex_tps_eval.py -m gpt-5.5 -r xhigh
+
+# 其他模型
+python codex_tps_eval.py -m o3 -r high
 ```
 
 ### 参数
@@ -76,14 +92,26 @@ python codex_tps_eval.py -m gpt-5.5 -r high
 # 基本用法（默认模型，medium 推理力度，测试 1 次）
 python claude/candy_eval.py
 
-# 使用 Sonnet，high 推理力度，测试 5 次
+# sonnet + low 推理力度，测试 3 次
+python claude/candy_eval.py -m sonnet -r low -n 3
+
+# sonnet + medium 推理力度，测试 5 次
+python claude/candy_eval.py -m sonnet -r medium -n 5
+
+# sonnet + high 推理力度，测试 5 次
 python claude/candy_eval.py -m sonnet -r high -n 5
 
-# 使用 Opus，max 推理力度，测试 10 次
+# opus + xhigh 推理力度，测试 10 次
+python claude/candy_eval.py -m opus -r xhigh -n 10
+
+# opus + max（最高）推理力度，测试 10 次
 python claude/candy_eval.py -m opus -r max -n 10
 
 # 使用完整模型 ID
 python claude/candy_eval.py -m claude-sonnet-4-6 -r high -n 3
+
+# 其他模型示例
+python claude/candy_eval.py -m haiku -r medium -n 5
 ```
 
 ### TPS 吞吐量测试
@@ -92,11 +120,17 @@ python claude/candy_eval.py -m claude-sonnet-4-6 -r high -n 3
 # 基本用法
 python claude/tps_eval.py
 
-# 指定模型和推理力度
+# sonnet 各推理力度
+python claude/tps_eval.py -m sonnet -r low
+python claude/tps_eval.py -m sonnet -r medium
 python claude/tps_eval.py -m sonnet -r high
+python claude/tps_eval.py -m sonnet -r xhigh
 
-# 使用 Opus + max 推理力度
+# opus + max 推理力度
 python claude/tps_eval.py -m opus -r max
+
+# haiku
+python claude/tps_eval.py -m haiku -r medium
 ```
 
 ### 参数
